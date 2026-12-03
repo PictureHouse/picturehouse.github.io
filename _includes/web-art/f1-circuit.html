@@ -1,34 +1,166 @@
-{%- comment -%} F1 Circuit 카드 일러스트 — 레드 스피드 스트라이프 + 그랑프리 트랙을 도는 차량. uid로 id 충돌을 피하고, fit="meet"이면 넓은 배너에서도 전체가 보이도록 배경이 좌우로 이어진다. {%- endcomment -%}
+{%- comment -%} F1 Circuit 카드 일러스트 — 드라이버 시점: 늦은 오후 하늘 아래 서킷과 앞차, 시프트 라이트가 켜지는 스티어링 휠을 잡은 장갑, 그 위에 손 인식 가이드(핸들 링 · 양손 포인트). uid로 id 충돌을 피하고, fit="meet"이면 넓은 배너에서도 전체가 보이도록 배경이 좌우로 이어진다. {%- endcomment -%}
 {%- assign u = include.uid | default: "f1" -%}
 <svg class="wp-art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid {{ include.fit | default: 'slice' }}" aria-hidden="true">
   <defs>
-    <radialGradient id="{{ u }}-glow" cx="70%" cy="60%" r="70%">
-      <stop offset="0" stop-color="#ff2a20" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#ff2a20" stop-opacity="0"/>
+    <linearGradient id="{{ u }}-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14161c"/>
+      <stop offset="0.5" stop-color="#352340"/>
+      <stop offset="0.82" stop-color="#b8486a"/>
+      <stop offset="1" stop-color="#ff9a56"/>
+    </linearGradient>
+    <radialGradient id="{{ u }}-sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe2b0" stop-opacity="0.9"/>
+      <stop offset="0.25" stop-color="#ffb070" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ff7a45" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="{{ u }}-check" width="12" height="12" patternUnits="userSpaceOnUse">
-      <rect width="12" height="12" fill="#1a1c22"/>
-      <rect width="6" height="6" fill="#f5f5f7"/>
-      <rect x="6" y="6" width="6" height="6" fill="#f5f5f7"/>
+    <linearGradient id="{{ u }}-grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b4a3a"/>
+      <stop offset="1" stop-color="#151b17"/>
+    </linearGradient>
+    <linearGradient id="{{ u }}-road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a5560"/>
+      <stop offset="1" stop-color="#25262c"/>
+    </linearGradient>
+    <linearGradient id="{{ u }}-mirror" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a56"/>
+      <stop offset="1" stop-color="#352340"/>
+    </linearGradient>
+    <pattern id="{{ u }}-check" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#1a1c22"/>
+      <rect width="3" height="3" fill="#f5f5f7"/>
+      <rect x="3" y="3" width="3" height="3" fill="#f5f5f7"/>
     </pattern>
-    <path id="{{ u }}-track" d="M120,190 L320,190 C365,190 372,145 340,128 L300,108 C282,99 286,80 306,76 L340,68 C364,62 360,32 332,32 L160,32 C122,32 108,62 132,82 L160,104 C176,118 168,138 146,138 L112,138 C82,138 76,172 92,184 C100,190 108,190 120,190 Z"/>
+    <path id="{{ u }}-edgeL" d="M-40,240 Q140,172 236,124"/>
+    <path id="{{ u }}-edgeR" d="M460,240 Q330,170 250,124"/>
   </defs>
-  <rect x="-600" width="1600" height="240" fill="#14161c"/>
-  <rect x="-600" width="1600" height="240" fill="url(#{{ u }}-glow)"/>
-  <g opacity="0.95">
-    <polygon points="26,22 92,22 86,36 20,36" fill="#ff2a20"/>
-    <polygon points="26,42 72,42 66,56 20,56" fill="#ed0c04"/>
-    <polygon points="26,62 52,62 46,76 20,76" fill="#c70600"/>
+
+  <!-- 하늘 · 해 -->
+  <rect x="-600" width="1600" height="125" fill="url(#{{ u }}-sky)"/>
+  <circle cx="300" cy="112" r="70" fill="url(#{{ u }}-sun)"/>
+  <circle cx="300" cy="114" r="9" fill="#ffe9c4"/>
+
+  <!-- 지평선: 관중석 · 나무 실루엣 -->
+  <g fill="#2a1d30">
+    <path d="M-600,124 L-600,114 Q-480,106 -360,114 T-120,112 L-40,116 L-40,104 L120,104 L120,124 Z"/>
+    <path d="M120,124 L120,116 Q150,108 176,116 Q200,110 226,118 L232,124 Z"/>
+    <path d="M262,124 Q290,112 316,118 Q350,106 384,116 Q440,108 520,116 Q700,104 1000,114 L1000,124 Z"/>
   </g>
-  <use href="#{{ u }}-track" fill="none" stroke="#f5f5f7" stroke-width="20" stroke-linejoin="round"/>
-  <use href="#{{ u }}-track" fill="none" stroke="#ff2a20" stroke-width="20" stroke-linejoin="round" stroke-dasharray="7 7"/>
-  <use href="#{{ u }}-track" fill="none" stroke="#2a2d36" stroke-width="15" stroke-linejoin="round"/>
-  <use href="#{{ u }}-track" fill="none" stroke="rgba(245,245,247,0.35)" stroke-width="1" stroke-dasharray="6 8"/>
-  <rect x="214" y="183" width="10" height="15" fill="url(#{{ u }}-check)"/>
+  <g fill="#3a2a3e">
+    <rect x="-36" y="98" width="152" height="4"/>
+    <rect x="-30" y="102" width="2" height="8"/><rect x="40" y="102" width="2" height="8"/><rect x="108" y="102" width="2" height="8"/>
+  </g>
+  <g fill="#5b3a4a" opacity="0.7">
+    <rect x="-30" y="110" width="140" height="2"/><rect x="-30" y="115" width="140" height="2"/><rect x="-30" y="120" width="140" height="2"/>
+  </g>
+
+  <!-- 잔디 · 노면 · 연석 -->
+  <rect x="-600" y="124" width="1600" height="116" fill="url(#{{ u }}-grass)"/>
+  <path d="M-40,240 Q140,172 236,124 L250,124 Q330,170 460,240 Z" fill="url(#{{ u }}-road)"/>
+  <path d="M60,240 Q170,178 242,124" fill="none" stroke="rgba(20,22,28,0.35)" stroke-width="14"/>
+  <use href="#{{ u }}-edgeL" fill="none" stroke="#f5f5f7" stroke-width="5"/>
+  <use href="#{{ u }}-edgeL" fill="none" stroke="#ff2a20" stroke-width="5" stroke-dasharray="9 9"/>
+  <use href="#{{ u }}-edgeR" fill="none" stroke="#f5f5f7" stroke-width="5"/>
+  <use href="#{{ u }}-edgeR" fill="none" stroke="#ff2a20" stroke-width="5" stroke-dasharray="9 9"/>
+  <path d="M231,128 L255,128 L258,131 L229,131 Z" fill="url(#{{ u }}-check)"/>
+
+  <!-- 앞차 -->
   <g class="wp-art__mover">
-    <circle r="9" fill="#ff2a20" opacity="0.25"/>
-    <circle r="4.5" fill="#ff2a20" stroke="#fff" stroke-width="1.5"/>
-    <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#{{ u }}-track"/></animateMotion>
+    <g transform="translate(244 140)">
+      <ellipse cx="0" cy="4.2" rx="11" ry="1.6" fill="rgba(0,0,0,0.35)"/>
+      <rect x="-10" y="-3" width="4.2" height="7" rx="1" fill="#101116"/>
+      <rect x="5.8" y="-3" width="4.2" height="7" rx="1" fill="#101116"/>
+      <path d="M-5,3 L-3,-4 L3,-4 L5,3 Z" fill="#4f7dff"/>
+      <rect x="-7.5" y="-7.5" width="15" height="2.4" rx="0.6" fill="#4f7dff"/>
+      <rect x="-0.9" y="0.6" width="1.8" height="1.4" fill="#ff2a20"/>
+    </g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; -7 1; 2 -1; 0 0" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1"/>
   </g>
-  <rect x="-600" y="222" width="1600" height="18" fill="url(#{{ u }}-check)" opacity="0.9"/>
+
+  <!-- 콕핏 옆면 · 미러 -->
+  <path d="M-600,160 L22,168 Q70,196 96,240 L-600,240 Z" fill="#0f1015"/>
+  <path d="M1000,160 L378,168 Q330,196 304,240 L1000,240 Z" fill="#0f1015"/>
+  <path d="M22,168 Q70,196 96,240" fill="none" stroke="#ff2a20" stroke-width="2"/>
+  <path d="M378,168 Q330,196 304,240" fill="none" stroke="#ff2a20" stroke-width="2"/>
+  <rect x="8" y="140" width="40" height="18" rx="6" fill="#1c1d23"/>
+  <rect x="12" y="143" width="32" height="12" rx="4" fill="url(#{{ u }}-mirror)" opacity="0.8"/>
+  <rect x="352" y="140" width="40" height="18" rx="6" fill="#1c1d23"/>
+  <rect x="356" y="143" width="32" height="12" rx="4" fill="url(#{{ u }}-mirror)" opacity="0.8"/>
+
+  <!-- 스티어링 휠 · 팔 · 장갑 (트랙을 따라 오른쪽으로 살짝 꺾음) -->
+  <g transform="rotate(7 200 208)">
+    <!-- 소매 -->
+    <path d="M106,222 L150,224 L132,280 L70,272 Z" fill="#8f0700"/>
+    <path d="M294,222 L250,224 L268,280 L330,272 Z" fill="#8f0700"/>
+    <path d="M100,240 L146,244" stroke="#f5f5f7" stroke-width="2" opacity="0.8"/>
+    <path d="M300,240 L254,244" stroke="#f5f5f7" stroke-width="2" opacity="0.8"/>
+
+    <!-- 휠 몸체 -->
+    <path d="M128,170 Q128,160 140,160 L260,160 Q272,160 272,170 L272,184 Q290,188 292,212 L292,250 L252,250 L252,228 Q252,220 244,220 L156,220 Q148,220 148,228 L148,250 L108,250 L108,212 Q110,188 128,184 Z" fill="#1b1c22" stroke="#33363f" stroke-width="1"/>
+
+    <!-- 시프트 라이트 (꺼진 LED) -->
+    <g fill="#2a2c33">
+      <circle cx="145" cy="165" r="2.6"/><circle cx="155" cy="165" r="2.6"/><circle cx="165" cy="165" r="2.6"/><circle cx="175" cy="165" r="2.6"/>
+      <circle cx="185" cy="165" r="2.6"/><circle cx="195" cy="165" r="2.6"/><circle cx="205" cy="165" r="2.6"/><circle cx="215" cy="165" r="2.6"/>
+      <circle cx="225" cy="165" r="2.6"/><circle cx="235" cy="165" r="2.6"/><circle cx="245" cy="165" r="2.6"/><circle cx="255" cy="165" r="2.6"/>
+    </g>
+    <!-- 회전수가 오르며 초록 → 빨강 → 파랑 순으로 켜짐 -->
+    <g class="wp-art__pulse">
+      <circle cx="145" cy="165" r="2.6" fill="#34d399" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.05;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="155" cy="165" r="2.6" fill="#34d399" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.11;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="165" cy="165" r="2.6" fill="#34d399" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.17;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="175" cy="165" r="2.6" fill="#34d399" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.23;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="185" cy="165" r="2.6" fill="#ff2a20" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.29;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="195" cy="165" r="2.6" fill="#ff2a20" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.35;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="205" cy="165" r="2.6" fill="#ff2a20" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.41;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="215" cy="165" r="2.6" fill="#ff2a20" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.47;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="225" cy="165" r="2.6" fill="#4f7dff" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.53;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="235" cy="165" r="2.6" fill="#4f7dff" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.59;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="245" cy="165" r="2.6" fill="#4f7dff" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.65;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="255" cy="165" r="2.6" fill="#4f7dff" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.71;0.85" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <!-- 디스플레이: 속도 · 기어 · 회전수 -->
+    <rect x="168" y="171" width="64" height="40" rx="4" fill="#07080a" stroke="#3a3d46" stroke-width="1"/>
+    <g font-family="Inter, sans-serif" font-weight="700">
+      <text x="200" y="200" text-anchor="middle" font-size="24" fill="#f5f5f7">7</text>
+      <text x="173" y="181" font-size="7" fill="#9fe870">312</text>
+      <text x="227" y="181" text-anchor="end" font-size="7" fill="#ffb000">11.4</text>
+    </g>
+    <rect x="173" y="204" width="54" height="3" rx="1.5" fill="#24262d"/>
+    <rect x="173" y="204" width="46" height="3" rx="1.5" fill="#ff2a20"/>
+
+    <!-- 버튼 -->
+    <circle cx="158" cy="180" r="3.6" fill="#ffb000"/>
+    <circle cx="158" cy="196" r="3.6" fill="#4f7dff"/>
+    <circle cx="242" cy="180" r="3.6" fill="#34d399"/>
+    <circle cx="242" cy="196" r="3.6" fill="#f5f5f7"/>
+
+    <!-- 장갑 (그립을 쥔 주먹) -->
+    <g>
+      <rect x="104" y="188" width="46" height="40" rx="13" fill="#e10600"/>
+      <g fill="#ff4a38"><rect x="108" y="190" width="9" height="7" rx="3.5"/><rect x="118" y="190" width="9" height="7" rx="3.5"/><rect x="128" y="190" width="9" height="7" rx="3.5"/><rect x="138" y="190" width="9" height="7" rx="3.5"/></g>
+      <rect x="112" y="203" width="26" height="12" rx="4" fill="#f5f5f7" opacity="0.9"/>
+      <ellipse cx="150" cy="194" rx="8" ry="4.5" fill="#c00500" transform="rotate(-20 150 194)"/>
+      <rect x="104" y="222" width="46" height="7" rx="3" fill="#14161c"/>
+    </g>
+    <g>
+      <rect x="250" y="188" width="46" height="40" rx="13" fill="#e10600"/>
+      <g fill="#ff4a38"><rect x="253" y="190" width="9" height="7" rx="3.5"/><rect x="263" y="190" width="9" height="7" rx="3.5"/><rect x="273" y="190" width="9" height="7" rx="3.5"/><rect x="283" y="190" width="9" height="7" rx="3.5"/></g>
+      <rect x="262" y="203" width="26" height="12" rx="4" fill="#f5f5f7" opacity="0.9"/>
+      <ellipse cx="250" cy="194" rx="8" ry="4.5" fill="#c00500" transform="rotate(20 250 194)"/>
+      <rect x="250" y="222" width="46" height="7" rx="3" fill="#14161c"/>
+    </g>
+
+    <!-- 손 인식 가이드: 핸들 링 · 두 손을 잇는 선 · 양손 포인트(주먹 = 초록) -->
+    <circle cx="200" cy="208" r="73" fill="none" stroke="rgba(245,245,247,0.4)" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <line x1="127" y1="208" x2="273" y2="208" stroke="#34d399" stroke-width="1.2" opacity="0.85"/>
+    <g fill="#34d399" stroke="#fff" stroke-width="1.5">
+      <circle cx="127" cy="208" r="4.5"/>
+      <circle cx="273" cy="208" r="4.5"/>
+    </g>
+    <g class="wp-art__pulse" fill="none" stroke="#34d399" stroke-width="1">
+      <circle cx="127" cy="208" r="4.5"><animate attributeName="r" values="4.5;13" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="273" cy="208" r="4.5"><animate attributeName="r" values="4.5;13" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0" dur="1.8s" repeatCount="indefinite"/></circle>
+    </g>
+  </g>
 </svg>

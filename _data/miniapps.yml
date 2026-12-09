@@ -30,6 +30,7 @@
   tagline: 정해둔 사이트와 앱을 차단해 집중을 돕는 스크린 타임 앱
   platforms: [iOS, iPadOS]
   icon: /assets/icons/mini/b.png
+  store_url: https://apps.apple.com/kr/app/my-blocker-for-my-focus/id6835444978
   privacy: myblocker
   terms: myblocker
   description: |

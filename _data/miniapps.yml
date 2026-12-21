@@ -93,6 +93,7 @@
   tagline: iPad · iPhone · Mac 어디서나 손글씨로 쓰고 iCloud로 이어 보는 필기 노트 앱
   platforms: [iOS, iPadOS, macOS]
   icon: /assets/icons/mini/n.png
+  store_url: https://apps.apple.com/kr/app/my-note-note-app-for-me/id6813881347
   privacy: mynote
   terms: mynote
   description: |

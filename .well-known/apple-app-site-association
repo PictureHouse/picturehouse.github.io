@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["WAC2RPX5HC.io.github.picturehouse.MyTripMap"],
+        "components": [
+          { "/": "/mytripmap/friend" },
+          { "/": "/mytripmap/friend/" }
+        ]
+      }
+    ]
+  }
+}

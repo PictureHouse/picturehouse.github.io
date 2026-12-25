@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="My Trip Map 친구 추가">
+<meta property="og:description" content="링크를 열면 서로 친구로 추가돼요.">
+<meta property="og:image" content="https://picturehouse.github.io/mytripmap/friend/icon.png">
+<title>My Trip Map 친구 추가</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: light dark; --bg: #f2f2f7; --card: #fff; --text: #111; --sub: #63636a; --tint: #0067d9; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #000; --card: #1c1c1e; --text: #fff; --sub: #a5a5ad; --tint: #2f7fe6; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--text); font: 17px/1.5 -apple-system, system-ui, sans-serif; word-break: keep-all; }
+  main { width: 100%; max-width: 400px; padding: 32px 24px; border-radius: 28px; background: var(--card); text-align: center; }
+  img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 0 0 1px rgb(128 128 128 / .25); }
+  h1 { margin: 16px 0 8px; font-size: 24px; line-height: 1.3; }
+  p { margin: 0; color: var(--sub); }
+  .button { display: block; margin: 24px 0 0; padding: 16px; border-radius: 16px; background: var(--tint); color: #fff; font-weight: 600; text-decoration: none; }
+  .help { margin-top: 24px; font-size: 14px; }
+  .help a { display: inline-block; padding: 10px; color: var(--text); }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1 id="title">My Trip Map 친구 추가</h1>
+  <p id="message">아래 버튼을 누르면 앱에서 서로 친구로 추가할 수 있어요.</p>
+  <div id="actions" hidden>
+    <a class="button" id="open">앱에서 열기</a>
+    <div class="help">
+      <p id="help">앱이 열리지 않으면 iPhone이나 iPad에 My Trip Map이 설치되어 있는지 확인해 주세요.</p>
+      <a id="icloud">iCloud 링크로 열기</a>
+    </div>
+  </div>
+</main>
+<script>
+  // 링크의 # 뒤에는 CloudKit 공유 토큰이 있다. 서버로 전송되지 않고 이 페이지 안에서만 쓴다.
+  const korean = (navigator.language || "").toLowerCase().startsWith("ko");
+  const token = location.hash.slice(1);
+  const valid = /^[A-Za-z0-9_-]+$/.test(token);
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+
+  if (!korean) {
+    document.documentElement.lang = "en";
+    document.title = "My Trip Map Friend Link";
+    set("title", "Add a Friend on My Trip Map");
+    set("message", "Tap the button below to add each other as friends in the app.");
+    set("open", "Open in App");
+    set("help", "If the app doesn't open, make sure My Trip Map is installed on your iPhone or iPad.");
+    set("icloud", "Open with iCloud Link");
+  }
+  if (valid) {
+    document.getElementById("open").href = "mytripmap://friend#" + token;
+    document.getElementById("icloud").href = "https://www.icloud.com/share/" + token;
+    document.getElementById("actions").hidden = false;
+  } else {
+    set("message", korean ? "링크가 올바르지 않아요. 친구에게 링크를 다시 보내 달라고 해 주세요." : "This link isn't valid. Ask your friend to send a new one.");
+  }
+</script>
+</body>
+</html>

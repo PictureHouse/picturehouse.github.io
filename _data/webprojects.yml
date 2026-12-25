@@ -85,7 +85,7 @@
   tagline: 3D 지구본 위를 비행기로 날며 세계의 수도를 익히는 게임
   kicker: Geography Game · globe.gl
   icon: /assets/icons/web/capital-travel.png
-  url: https://capital-travel-web.vercel.app/
+  url: https://playgraumd.vercel.app/capital
   platforms: [Web, Toss]
   toss_url: "https://service.toss.im/app-mini-home/shortcut?title=수도여행&appName=capital-travel&iconUrl=https%3A%2F%2Fstatic.toss.im%2Fappsintoss%2F36899%2Flive-managed-v1-9e4f477f-c8cc-40c4-8705-ccc875a7a0be.png&mode=launch"
   terms: capital-travel
